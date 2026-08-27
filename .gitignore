@@ -1,0 +1,29 @@
+# Maven
+**/target/
+**/surefire-reports/
+**/test-output/
+**/reports/
+
+# IDE
+**/.idea/
+**/.vscode/
+*.iml
+**/.classpath
+**/.project
+**/.settings/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Local credentials/config
+**/config.properties
+**/*.env
+**/*secret*
+**/*password*
+
+# Postman local environments
+**/*local*.json

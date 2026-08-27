@@ -1,0 +1,58 @@
+{
+  "id": "02cd8e95-6b58-4c33-9a42-677d25d271f4",
+  "name": "FieldForce_Test_Env",
+  "values": [
+    {
+      "key": "base_url",
+      "value": "https://test.fieldforceconnect.com",
+      "type": "default",
+      "enabled": true
+    },
+    {
+      "key": "username",
+      "value": "YOUR_USERNAME",
+      "type": "default",
+      "enabled": true
+    },
+    {
+      "key": "password",
+      "value": "YOUR_PASSWORD",
+      "type": "default",
+      "enabled": true
+    },
+    {
+      "key": "auth_token",
+      "value": "",
+      "type": "default",
+      "enabled": true
+    },
+    {
+      "key": "customer_name",
+      "value": "Acme Enterprises",
+      "type": "default",
+      "enabled": true
+    },
+    {
+      "key": "customer_mobile",
+      "value": "9823113186",
+      "type": "default",
+      "enabled": true
+    },
+    {
+      "key": "customer_pincode",
+      "value": "411045",
+      "type": "default",
+      "enabled": true
+    },
+    {
+      "key": "customer_website",
+      "value": "https://example.com",
+      "type": "default",
+      "enabled": true
+    }
+  ],
+  "color": null,
+  "_postman_variable_scope": "environment",
+  "_postman_exported_at": "2026-08-27T15:35:52.761Z",
+  "_postman_exported_using": "Postman/12.25.6"
+}

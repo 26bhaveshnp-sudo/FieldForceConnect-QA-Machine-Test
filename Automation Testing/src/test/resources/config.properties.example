@@ -1,0 +1,6 @@
+baseUrl=https://test.fieldforceconnect.com/auth/login
+username=YOUR_TEST_USERNAME
+password=YOUR_TEST_PASSWORD
+invalidUsername=YOUR_INVALID_USERNAME
+invalidPassword=YOUR_INVALID_PASSWORD
+punchInSuccessMessage=YOUR_ACTUAL_PUNCH_IN_SUCCESS_TOAST

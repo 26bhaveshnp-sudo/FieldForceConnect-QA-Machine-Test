@@ -1,0 +1,253 @@
+{
+  "info": {
+    "_postman_id": "a5a90c40-bf90-4ae9-8c37-9566036e91c5",
+    "name": "FieldForceConnect API Tests",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "57750456",
+    "description": "Postman API tests for the FieldForceConnect QA machine test."
+  },
+  "item": [
+    {
+      "name": "Login",
+      "item": [
+        {
+          "name": "Login with Valid Credentials",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const responseData = pm.response.json();",
+                  "",
+                  "pm.test(\"Status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test(\"API Status is 200\", function () {",
+                  "    pm.expect(responseData.Status).to.eql(200);",
+                  "});",
+                  "",
+                  "pm.test(\"Success message is returned\", function () {",
+                  "    pm.expect(responseData.Message).to.eql(\"Success\");",
+                  "});",
+                  "",
+                  "const token = responseData.token || responseData.accessToken;",
+                  "pm.test(\"Authentication token is returned\", function () {",
+                  "    pm.expect(token, \"Token/accessToken should be returned\").to.exist;",
+                  "});",
+                  "",
+                  "if (token) {",
+                  "    pm.environment.set(\"auth_token\", token.startsWith(\"Bearer \") ? token : \"Bearer \" + token);",
+                  "}"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"username\": \"{{username}}\",\r\n  \"password\": \"{{password}}\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/api/account/authenticate",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "account",
+                "authenticate"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Login with Invalid Credentials",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const responseData = pm.response.json();",
+                  "",
+                  "pm.test(\"Status code is 400 or 401\", function () {",
+                  "    pm.expect(pm.response.code).to.be.oneOf([400, 401]);",
+                  "});",
+                  "",
+                  "pm.test(\"Error response is returned\", function () {",
+                  "    pm.expect(responseData).to.exist;",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"username\": \"invalid_user@example.com\",\r\n  \"password\": \"wrongpassword123\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/api/account/authenticate",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "account",
+                "authenticate"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "New Customer",
+      "item": [
+        {
+          "name": "Add Customer",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const responseData = pm.response.json();",
+                  "",
+                  "pm.test(\"Status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test(\"API Status is 200\", function () {",
+                  "    pm.expect(responseData.Status).to.eql(200);",
+                  "});",
+                  "",
+                  "pm.test(\"Success message is returned\", function () {",
+                  "    pm.expect(responseData.Message).to.eql(\"Success\");",
+                  "});",
+                  "",
+                  "pm.test(\"Errors should be null\", function () {",
+                  "    pm.expect(responseData.Errors).to.be.null;",
+                  "});",
+                  "",
+                  "pm.test(\"Data field is present\", function () {",
+                  "    pm.expect(responseData).to.have.property(\"data\");",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "{{auth_token}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"LeadName\": \"{{customer_name}}\",\n  \"MobileNo\": \"{{customer_mobile}}\",\n  \"PinCode\": \"{{customer_pincode}}\",\n  \"Website\": \"{{customer_website}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/api/CRM/Lead",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "CRM",
+                "Lead"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "GET - Customer API (Identify from Network)",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "{{auth_token}}",
+            "type": "text"
+          }
+        ],
+        "description": "PLACEHOLDER. The supplied Postman collection does not identify a GET endpoint. Replace this request with the actual GET customer/list endpoint found in Chrome DevTools > Network > Fetch/XHR. Do not submit this placeholder as a completed GET test."
+      },
+      "response": []
+    }
+  ],
+  "variable": [
+    {
+      "key": "customer_name",
+      "value": "Acme Enterprises",
+      "type": "string"
+    },
+    {
+      "key": "customer_mobile",
+      "value": "9823113186",
+      "type": "string"
+    },
+    {
+      "key": "customer_pincode",
+      "value": "411045",
+      "type": "string"
+    },
+    {
+      "key": "customer_website",
+      "value": "https://example.com",
+      "type": "string"
+    }
+  ]
+}
